@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAXLINGO — Your Kenya Tax Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F0F2F5;--bg2:#E8EAF0;--white:#FFFFFF;
+  --gold:#C49A0A;--gold-d:#8C6D00;--gold-l:#F0C020;--gold-pale:#FBF7E8;--gold-br:#E0C860;
+  --ink:#1A1D26;--ink2:#2D3142;--muted:#7A7F95;--muted2:#A0A5B8;
+  --border:#D4D8E8;--border2:#E4E8F2;
+  --green:#1A6A40;--green-pale:#E8F4EE;--green-br:#A8D8BC;
+  --red:#B83030;--red-pale:#FDECEA;
+  --blue:#1A4080;--blue-pale:#EBF0F8;
+  --sh:0 2px 12px rgba(26,29,38,0.07);--sh2:0 6px 28px rgba(26,29,38,0.13);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;}
+
+/* HEADER */
+header{background:var(--ink);padding:0 32px;height:60px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 3px 20px rgba(0,0,0,.28);position:sticky;top:0;z-index:100;}
+.logo{display:flex;align-items:center;gap:12px;}
+.lmark{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--gold-l),var(--gold));display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-weight:700;font-size:12px;color:var(--ink);}
+.lname{font-family:'Sora',sans-serif;font-weight:800;font-size:20px;letter-spacing:-.5px;color:#fff;}
+.lname span{color:var(--gold-l);}
+.ltag{font-size:9px;color:rgba(255,255,255,.35);letter-spacing:2px;text-transform:uppercase;font-family:'Space Mono',monospace;}
+.hnav{display:flex;align-items:center;gap:8px;}
+.hnb{padding:5px 14px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;font-family:'Space Mono',monospace;cursor:pointer;border:none;transition:all .2s;}
+.hnb-outline{background:transparent;border:1.5px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);}
+.hnb-outline:hover{border-color:var(--gold);color:var(--gold-l);}
+.hnb-gold{background:var(--gold);color:var(--ink);font-weight:800;}
+.hnb-gold:hover{background:var(--gold-l);}
+.ldot{width:6px;height:6px;border-radius:50%;background:#5DBE8A;animation:blink 2s infinite;display:inline-block;margin-right:4px;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--ink) 0%,#2A3050 60%,#1A2840 100%);padding:72px 32px 90px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(196,154,10,.12),transparent 65%);}
+.hero::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:60px;background:var(--bg);clip-path:ellipse(55% 100% at 50% 100%);}
+.htag{display:inline-flex;align-items:center;gap:6px;background:rgba(196,154,10,.15);border:1px solid rgba(196,154,10,.35);border-radius:20px;padding:4px 14px;font-size:10px;font-weight:700;color:var(--gold-l);letter-spacing:1.5px;text-transform:uppercase;font-family:'Space Mono',monospace;margin-bottom:22px;}
+.hero h1{font-family:'Sora',sans-serif;font-size:46px;font-weight:800;line-height:1.12;letter-spacing:-1.2px;color:#fff;margin-bottom:16px;position:relative;}
+.hero h1 em{font-style:normal;color:var(--gold-l);}
+.hero p{font-size:17px;color:rgba(255,255,255,.6);max-width:560px;margin:0 auto 36px;line-height:1.7;position:relative;}
+.hbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;}
+.hbtn{padding:14px 28px;border-radius:12px;font-family:'Sora',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .22s;border:none;}
+.hbtn-primary{background:var(--gold);color:var(--ink);box-shadow:0 6px 24px rgba(196,154,10,.35);}
+.hbtn-primary:hover{background:var(--gold-l);transform:translateY(-2px);box-shadow:0 10px 30px rgba(196,154,10,.45);}
+.hbtn-secondary{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);color:#fff;}
+.hbtn-secondary:hover{background:rgba(255,255,255,.18);transform:translateY(-2px);}
+.hbtn-green{background:#25D366;color:#fff;box-shadow:0 6px 20px rgba(37,211,102,.3);}
+.hbtn-green:hover{background:#1ebe58;transform:translateY(-2px);}
+.hstats{display:flex;gap:36px;justify-content:center;margin-top:52px;position:relative;flex-wrap:wrap;}
+.hstat{text-align:center;}
+.hstat-n{font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:var(--gold-l);}
+.hstat-l{font-size:11px;color:rgba(255,255,255,.45);letter-spacing:1px;text-transform:uppercase;font-family:'Space Mono',monospace;margin-top:2px;}
+
+/* ACCESS CHANNELS BANNER */
+.channels{background:var(--gold);padding:14px 32px;display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;}
+.ch{display:flex;align-items:center;gap:8px;font-family:'Sora',sans-serif;font-size:13px;font-weight:700;color:var(--ink);}
+.ch-ico{font-size:18px;}
+.ch-sep{color:rgba(26,29,38,.3);font-size:18px;}
+
+/* SECTIONS */
+.section{padding:64px 32px;max-width:1100px;margin:0 auto;}
+.sec-tag{font-family:'Space Mono',monospace;font-size:9.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold-d);margin-bottom:8px;display:block;}
+.sec-title{font-family:'Sora',sans-serif;font-size:32px;font-weight:800;letter-spacing:-.7px;color:var(--ink);line-height:1.2;margin-bottom:10px;}
+.sec-sub{font-size:15px;color:var(--muted);max-width:540px;line-height:1.65;margin-bottom:44px;}
+
+/* HOW IT WORKS */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.step{background:var(--white);border:1.5px solid var(--border);border-radius:16px;padding:26px 22px;box-shadow:var(--sh);transition:all .22s;position:relative;overflow:hidden;}
+.step::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-l));}
+.step:hover{transform:translateY(-4px);box-shadow:var(--sh2);border-color:var(--gold-br);}
+.step-n{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;color:var(--gold-d);letter-spacing:1px;margin-bottom:14px;background:var(--gold-pale);border:1px solid var(--gold-br);padding:3px 9px;border-radius:4px;display:inline-block;}
+.step-ico{font-size:32px;margin-bottom:12px;display:block;}
+.step-title{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:7px;}
+.step-desc{font-size:12.5px;color:var(--muted);line-height:1.65;}
+
+/* AI ASSISTANT SECTION */
+.ai-sec{background:linear-gradient(135deg,#1A1D26,#2A3050);padding:64px 32px;position:relative;overflow:hidden;}
+.ai-sec::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(196,154,10,.08),transparent 60%);}
+.ai-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:52px;align-items:center;position:relative;}
+.ai-info .sec-tag{color:var(--gold-l);}
+.ai-info .sec-title{color:#fff;font-size:28px;}
+.ai-info p{font-size:14px;color:rgba(255,255,255,.55);line-height:1.75;margin-bottom:20px;}
+.ai-caps{display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
+.ai-cap{display:flex;align-items:flex-start;gap:11px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;}
+.ai-cap-ico{font-size:18px;flex-shrink:0;margin-top:1px;}
+.ai-cap-t{font-family:'Sora',sans-serif;font-size:13px;font-weight:700;color:#fff;margin-bottom:2px;}
+.ai-cap-d{font-size:11.5px;color:rgba(255,255,255,.45);line-height:1.5;}
+.ai-channels{display:flex;gap:9px;flex-wrap:wrap;}
+.aich{display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:9px;font-size:12px;font-weight:700;font-family:'Sora',sans-serif;cursor:pointer;border:none;transition:all .2s;}
+.aich-wa{background:#25D366;color:#fff;}
+.aich-wa:hover{background:#1ebe58;transform:translateY(-2px);}
+.aich-web{background:var(--gold);color:var(--ink);}
+.aich-web:hover{background:var(--gold-l);transform:translateY(-2px);}
+.aich-ussd{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);color:#fff;}
+.aich-ussd:hover{background:rgba(255,255,255,.18);}
+
+/* ASSISTANT DEMO WIDGET */
+.assistant-widget{background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.1);border-radius:18px;padding:20px;backdrop-filter:blur(10px);}
+.aw-header{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.08);}
+.aw-av{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--gold-l),var(--gold));display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;color:var(--ink);}
+.aw-name{font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:#fff;}
+.aw-status{font-size:10px;color:#5DBE8A;display:flex;align-items:center;gap:4px;}
+.aw-msgs{height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:14px;padding-right:4px;}
+.aw-msgs::-webkit-scrollbar{width:3px;}
+.aw-msgs::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);}
+.aw-msg{padding:10px 13px;border-radius:11px;font-size:12.5px;line-height:1.6;max-width:88%;}
+.aw-msg.ai{background:rgba(196,154,10,.15);border:1px solid rgba(196,154,10,.25);color:rgba(255,255,255,.85);align-self:flex-start;border-radius:4px 11px 11px 11px;}
+.aw-msg.user{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);align-self:flex-end;border-radius:11px 4px 11px 11px;}
+.aw-msg strong{color:var(--gold-l);}
+.aw-quick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.aw-qbtn{padding:5px 11px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:20px;color:rgba(255,255,255,.7);font-size:11px;cursor:pointer;transition:all .17s;font-family:'DM Sans',sans-serif;}
+.aw-qbtn:hover{background:rgba(196,154,10,.2);border-color:rgba(196,154,10,.4);color:var(--gold-l);}
+.aw-inp{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px 10px;}
+.aw-inp input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-family:'DM Sans',sans-serif;font-size:12.5px;}
+.aw-inp input::placeholder{color:rgba(255,255,255,.3);}
+.aw-send{background:var(--gold);border:none;border-radius:7px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;transition:all .17s;color:var(--ink);}
+.aw-send:hover{background:var(--gold-l);}
+.aw-typing{display:flex;gap:4px;align-items:center;padding:10px 13px;background:rgba(196,154,10,.1);border-radius:4px 11px 11px 11px;align-self:flex-start;}
+.aw-typing span{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:td 1.2s infinite;}
+.aw-typing span:nth-child(2){animation-delay:.2s;}
+.aw-typing span:nth-child(3){animation-delay:.4s;}
+@keyframes td{0%,100%{transform:translateY(0);opacity:.35;}50%{transform:translateY(-4px);opacity:1;}}
+
+/* TAX TYPES */
+.ttypes-sec{background:var(--ink);padding:64px 32px;}
+.ttypes{max-width:1100px;margin:0 auto;}
+.ttypes .sec-tag{color:var(--gold-l);}
+.ttypes .sec-title{color:#fff;}
+.ttypes .sec-sub{color:rgba(255,255,255,.5);}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.tcard{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);border-radius:14px;padding:22px 18px;transition:all .22s;cursor:pointer;}
+.tcard:hover{background:rgba(196,154,10,.12);border-color:rgba(196,154,10,.4);transform:translateY(-3px);}
+.tcard-ico{font-size:26px;margin-bottom:12px;}
+.tcard-name{font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:#fff;margin-bottom:4px;}
+.tcard-rate{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;color:var(--gold-l);background:rgba(196,154,10,.15);border:1px solid rgba(196,154,10,.3);padding:2px 8px;border-radius:4px;display:inline-block;margin-bottom:8px;}
+.tcard-desc{font-size:11.5px;color:rgba(255,255,255,.45);line-height:1.6;}
+
+/* PROFILES */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.pcard{background:var(--white);border:1.5px solid var(--border);border-radius:16px;padding:26px 22px;box-shadow:var(--sh);transition:all .22s;cursor:pointer;position:relative;}
+.pcard:hover{border-color:var(--gold-br);transform:translateY(-4px);box-shadow:0 10px 30px rgba(196,154,10,.14);}
+.pcard-ico{font-size:36px;margin-bottom:14px;}
+.pcard-title{font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+.pcard-desc{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:14px;}
+.ptax-chips{display:flex;flex-wrap:wrap;gap:5px;}
+.ptchip{font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:4px;font-family:'Space Mono',monospace;background:var(--gold-pale);border:1px solid var(--gold-br);color:var(--gold-d);}
+.pcard-arrow{position:absolute;top:22px;right:22px;color:var(--muted2);font-size:18px;transition:all .2s;}
+.pcard:hover .pcard-arrow{color:var(--gold-d);transform:translateX(3px);}
+
+/* CALCULATOR */
+.calc-sec{background:linear-gradient(135deg,#F8F9FC,var(--white));border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:64px 32px;}
+.calc-inner{max-width:880px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+.calc-box{background:var(--white);border:2px solid var(--border);border-radius:18px;padding:28px;box-shadow:var(--sh2);}
+.calc-title{font-family:'Sora',sans-serif;font-size:18px;font-weight:800;color:var(--ink);margin-bottom:6px;}
+.cinp-group{margin-bottom:16px;}
+.cinp-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-family:'Space Mono',monospace;margin-bottom:6px;display:block;}
+.cinp{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:9px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--ink);outline:none;transition:all .2s;background:var(--bg);}
+.cinp:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(196,154,10,.1);background:var(--white);}
+.cbtn{width:100%;padding:13px;background:var(--ink);color:var(--gold-l);border:none;border-radius:10px;font-family:'Sora',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;margin-top:4px;}
+.cbtn:hover{background:#2A3050;transform:translateY(-1px);}
+.cresult{margin-top:16px;background:var(--gold-pale);border:1.5px solid var(--gold-br);border-radius:10px;padding:14px;display:none;}
+.crrow{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid rgba(196,154,10,.15);font-size:12.5px;}
+.crrow:last-child{border-bottom:none;padding-top:8px;margin-top:4px;}
+.crrow.tot{font-weight:700;color:var(--gold-d);font-family:'Space Mono',monospace;font-size:13px;}
+.crval{font-weight:600;font-family:'Space Mono',monospace;font-size:12px;color:var(--ink);}
+
+/* DEADLINES */
+.dltable{background:var(--white);border:1.5px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--sh);}
+.dlrow{display:grid;grid-template-columns:2fr 1.5fr 1.5fr 1fr;padding:14px 22px;border-bottom:1px solid var(--border2);align-items:center;transition:background .15s;}
+.dlrow:last-child{border-bottom:none;}
+.dlrow:hover{background:var(--gold-pale);}
+.dlrow.head{background:var(--ink);color:#fff;padding:12px 22px;}
+.dln{font-size:13px;font-weight:600;color:var(--ink);}
+.dlw{font-size:11.5px;color:var(--muted);}
+.dld{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;}
+.dlt-u{color:var(--red);}.dlt-s{color:#B07000;}.dlt-r{color:var(--green);}
+.dlp{font-size:11.5px;color:var(--ink2);}
+.dlhd{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;font-family:'Space Mono',monospace;color:rgba(255,255,255,.5);}
+
+/* PRICING */
+.price-sec{background:var(--ink);padding:64px 32px;}
+.price-inner{max-width:1100px;margin:0 auto;}
+.price-inner .sec-tag{color:var(--gold-l);}
+.price-inner .sec-title{color:#fff;}
+.price-inner .sec-sub{color:rgba(255,255,255,.5);}
+.pgridp{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.pplancard{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);border-radius:18px;padding:24px 20px;transition:all .22s;position:relative;}
+.pplancard.featured{background:var(--gold-pale);border-color:var(--gold-br);box-shadow:0 8px 32px rgba(196,154,10,.2);}
+.pplancard:hover:not(.featured){background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.2);}
+.fbadge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-size:9px;font-weight:800;padding:3px 12px;border-radius:20px;font-family:'Space Mono',monospace;letter-spacing:.8px;text-transform:uppercase;white-space:nowrap;}
+.pplan-ico{font-size:26px;margin-bottom:12px;}
+.pplan-name{font-family:'Sora',sans-serif;font-size:15px;font-weight:800;margin-bottom:5px;}
+.pplancard:not(.featured) .pplan-name{color:#fff;}
+.pplancard.featured .pplan-name{color:var(--ink);}
+.pplan-price{font-family:'Sora',sans-serif;font-size:26px;font-weight:800;margin-bottom:3px;}
+.pplancard:not(.featured) .pplan-price{color:var(--gold-l);}
+.pplancard.featured .pplan-price{color:var(--gold-d);}
+.pplan-psub{font-size:10.5px;margin-bottom:14px;}
+.pplancard:not(.featured) .pplan-psub{color:rgba(255,255,255,.4);}
+.pplancard.featured .pplan-psub{color:var(--muted);}
+.pplan-feats{list-style:none;margin-bottom:18px;}
+.pplan-feats li{font-size:12px;padding:5px 0;display:flex;gap:7px;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,.06);}
+.pplancard.featured .pplan-feats li{border-bottom-color:rgba(196,154,10,.12);}
+.pplan-feats li:last-child{border-bottom:none;}
+.pplancard:not(.featured) .pplan-feats li{color:rgba(255,255,255,.7);}
+.pplancard.featured .pplan-feats li{color:var(--ink2);}
+.pchk{color:var(--gold-l);flex-shrink:0;margin-top:1px;}
+.pplancard.featured .pchk{color:var(--gold-d);}
+.ppbtn{width:100%;padding:11px;border-radius:10px;font-family:'Sora',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;border:none;transition:all .2s;}
+.pplancard:not(.featured) .ppbtn{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);color:#fff;}
+.pplancard:not(.featured) .ppbtn:hover{background:rgba(255,255,255,.18);}
+.pplancard.featured .ppbtn{background:var(--ink);color:var(--gold-l);}
+.pplancard.featured .ppbtn:hover{background:var(--ink2);}
+
+/* B2B SECTION */
+.b2b-sec{padding:64px 32px;background:var(--bg2);border-top:1px solid var(--border);}
+.b2b-inner{max-width:1100px;margin:0 auto;}
+.b2bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.b2bcard{background:var(--white);border:1.5px solid var(--border);border-radius:14px;padding:22px;box-shadow:var(--sh);transition:all .22s;}
+.b2bcard:hover{border-color:var(--gold-br);transform:translateY(-3px);box-shadow:var(--sh2);}
+.b2bcard-ico{font-size:28px;margin-bottom:12px;}
+.b2bcard-title{font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+.b2bcard-desc{font-size:12px;color:var(--muted);line-height:1.65;margin-bottom:12px;}
+.b2btag{display:inline-block;font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:4px;font-family:'Space Mono',monospace;background:var(--blue-pale);border:1px solid #C2D0E8;color:var(--blue);}
+
+/* KRA ALIGNMENT */
+.kra-sec{background:linear-gradient(135deg,#0D1520,#1A2840);padding:64px 32px;}
+.kra-inner{max-width:1100px;margin:0 auto;}
+.kra-inner .sec-tag{color:var(--gold-l);}
+.kra-inner .sec-title{color:#fff;font-size:26px;}
+.kra-inner .sec-sub{color:rgba(255,255,255,.5);max-width:600px;}
+.kragrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.kracard{background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.1);border-radius:14px;padding:22px;transition:all .22s;}
+.kracard:hover{background:rgba(196,154,10,.07);border-color:rgba(196,154,10,.25);}
+.kra-badge{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-family:'Space Mono',monospace;color:var(--gold-l);background:rgba(196,154,10,.15);border:1px solid rgba(196,154,10,.3);padding:3px 9px;border-radius:4px;display:inline-block;margin-bottom:12px;}
+.kracard-title{font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:#fff;margin-bottom:8px;}
+.kracard-desc{font-size:12px;color:rgba(255,255,255,.45);line-height:1.65;}
+.kracard-link{font-size:11.5px;color:var(--gold-l);margin-top:10px;display:flex;align-items:center;gap:5px;font-weight:600;}
+
+/* ROADMAP */
+.road-sec{padding:64px 32px;max-width:1100px;margin:0 auto;}
+.roadgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.roadcard{border-radius:14px;padding:20px;border:1.5px solid;position:relative;transition:all .22s;}
+.roadcard:hover{transform:translateY(-3px);}
+.roadcard.ph1{border-color:var(--green-br);background:var(--green-pale);}
+.roadcard.ph2{border-color:var(--gold-br);background:var(--gold-pale);}
+.roadcard.ph3{border-color:#C2D0E8;background:var(--blue-pale);}
+.roadcard.ph4{border-color:#E4C8E8;background:#F5EEF8;}
+.road-ph{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-family:'Space Mono',monospace;margin-bottom:10px;display:block;}
+.roadcard.ph1 .road-ph{color:var(--green);}
+.roadcard.ph2 .road-ph{color:var(--gold-d);}
+.roadcard.ph3 .road-ph{color:var(--blue);}
+.roadcard.ph4 .road-ph{color:#7B3F8C;}
+.road-title{font-family:'Sora',sans-serif;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:8px;}
+.road-items{list-style:none;display:flex;flex-direction:column;gap:5px;}
+.road-items li{font-size:11.5px;color:var(--muted);display:flex;gap:6px;align-items:flex-start;line-height:1.5;}
+.road-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.roadcard.ph1 .road-dot{background:var(--green);}
+.roadcard.ph2 .road-dot{background:var(--gold);}
+.roadcard.ph3 .road-dot{background:var(--blue);}
+.roadcard.ph4 .road-dot{background:#7B3F8C;}
+
+/* COMPARE */
+.cmp-sec{padding:64px 32px;max-width:1000px;margin:0 auto;}
+.cmptbl{width:100%;border-collapse:collapse;background:var(--white);border-radius:16px;overflow:hidden;box-shadow:var(--sh);border:1.5px solid var(--border);}
+.cmptbl th{background:var(--ink);color:rgba(255,255,255,.55);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-family:'Space Mono',monospace;padding:13px 18px;text-align:left;font-weight:700;}
+.cmptbl th:first-child{color:#fff;}
+.cmptbl th.hl{color:var(--gold-l);background:#222840;}
+.cmptbl td{padding:12px 18px;font-size:13px;border-bottom:1px solid var(--border2);color:var(--ink2);}
+.cmptbl tr:last-child td{border-bottom:none;}
+.cmptbl tr:hover td{background:var(--gold-pale);}
+.cmptbl td.hl{background:rgba(196,154,10,.05);font-weight:600;color:var(--gold-d);}
+.cmptbl td.feat{font-weight:600;color:var(--ink);}
+.cyes{color:var(--green);font-weight:700;}.cno{color:var(--red);font-weight:600;font-size:11px;}
+
+/* TESTIMONIALS */
+.testi-sec{background:var(--bg2);padding:64px 32px;border-top:1px solid var(--border);}
+.testi-inner{max-width:1100px;margin:0 auto;}
+.tgridq{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.qcard{background:var(--white);border:1.5px solid var(--border);border-radius:16px;padding:24px;box-shadow:var(--sh);}
+.qstars{color:var(--gold);font-size:14px;letter-spacing:2px;margin-bottom:12px;}
+.qtxt{font-size:13.5px;color:var(--ink2);line-height:1.72;margin-bottom:16px;font-style:italic;}
+.qaut{display:flex;align-items:center;gap:10px;}
+.qav{width:36px;height:36px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.qaname{font-family:'Sora',sans-serif;font-size:13px;font-weight:700;color:var(--ink);}
+.qarole{font-size:11px;color:var(--muted);}
+
+/* CTA */
+.cta-sec{background:linear-gradient(135deg,var(--ink),#1A2840);padding:80px 32px;text-align:center;}
+.cta-sec h2{font-family:'Sora',sans-serif;font-size:38px;font-weight:800;color:#fff;letter-spacing:-.8px;margin-bottom:14px;}
+.cta-sec h2 em{font-style:normal;color:var(--gold-l);}
+.cta-sec p{font-size:16px;color:rgba(255,255,255,.55);margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.7;}
+.ctabtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+
+/* FOOTER */
+footer{background:#111318;padding:32px;text-align:center;}
+.ftxt{font-size:11.5px;color:rgba(255,255,255,.3);font-family:'Space Mono',monospace;line-height:1.8;}
+.ftxt a{color:rgba(255,255,255,.5);text-decoration:none;}
+.ftxt a:hover{color:var(--gold-l);}
+
+/* MODAL */
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;align-items:center;justify-content:center;padding:20px;}
+.modal-ov.open{display:flex;}
+.modal{background:var(--white);border-radius:20px;max-width:560px;width:100%;max-height:88vh;overflow-y:auto;padding:32px;box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;}
+.modal-title{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--ink);}
+.mclose{background:var(--bg);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:all .15s;}
+.mclose:hover{background:var(--border);color:var(--ink);}
+.mstep{display:flex;gap:14px;margin-bottom:16px;padding:16px;background:var(--bg);border-radius:12px;border:1.5px solid var(--border);}
+.mstep-n{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--gold-l);font-family:'Space Mono',monospace;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.mstep-t{font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:var(--ink);margin-bottom:4px;}
+.mstep-d{font-size:12.5px;color:var(--muted);line-height:1.6;}
+.malert{background:var(--gold-pale);border:1.5px solid var(--gold-br);border-left:3px solid var(--gold);border-radius:9px;padding:12px 15px;font-size:12.5px;color:var(--ink2);line-height:1.6;margin-bottom:16px;}
+
+/* FLOATING CHAT BUTTON */
+.chat-fab{position:fixed;bottom:24px;right:24px;z-index:150;display:flex;flex-direction:column;align-items:flex-end;gap:10px;}
+.chat-fab-btn{width:56px;height:56px;border-radius:50%;background:var(--ink);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 6px 24px rgba(26,29,38,.35);transition:all .22s;}
+.chat-fab-btn:hover{background:#2A3050;transform:scale(1.08);}
+.chat-fab-label{background:var(--ink);color:var(--gold-l);font-family:'Sora',sans-serif;font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:20px;white-space:nowrap;box-shadow:var(--sh);}
+.chat-panel{position:fixed;bottom:90px;right:24px;width:340px;background:var(--white);border-radius:18px;box-shadow:0 12px 50px rgba(0,0,0,.2);border:1.5px solid var(--border);z-index:150;display:none;flex-direction:column;overflow:hidden;max-height:520px;}
+.chat-panel.open{display:flex;}
+.cp-head{background:var(--ink);padding:14px 16px;display:flex;align-items:center;gap:10px;}
+.cp-av{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--gold-l),var(--gold));display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;color:var(--ink);}
+.cp-title{font-family:'Sora',sans-serif;font-size:13.5px;font-weight:700;color:#fff;}
+.cp-sub{font-size:10px;color:#5DBE8A;display:flex;align-items:center;gap:3px;}
+.cp-close{margin-left:auto;background:transparent;border:none;color:rgba(255,255,255,.5);cursor:pointer;font-size:18px;transition:color .15s;}
+.cp-close:hover{color:#fff;}
+.cp-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#F5F6F8;}
+.cp-msgs::-webkit-scrollbar{width:3px;}
+.cp-msgs::-webkit-scrollbar-thumb{background:var(--border);}
+.cp-msg{padding:10px 13px;border-radius:11px;font-size:12.5px;line-height:1.6;max-width:88%;}
+.cp-msg.ai{background:var(--white);border:1px solid var(--border);color:var(--ink2);align-self:flex-start;border-radius:4px 11px 11px 11px;box-shadow:var(--sh);}
+.cp-msg.user{background:var(--ink);color:#fff;align-self:flex-end;border-radius:11px 4px 11px 11px;}
+.cp-msg strong{color:var(--gold-d);}
+.cp-quick{padding:8px 12px;display:flex;flex-wrap:wrap;gap:5px;background:var(--white);border-top:1px solid var(--border);}
+.cp-qbtn{padding:4px 10px;background:var(--gold-pale);border:1px solid var(--gold-br);border-radius:20px;color:var(--gold-d);font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif;}
+.cp-qbtn:hover{background:rgba(196,154,10,.25);}
+.cp-inp{display:flex;gap:7px;padding:10px 12px;background:var(--white);border-top:1px solid var(--border);}
+.cp-inp input{flex:1;border:1.5px solid var(--border);border-radius:8px;padding:8px 11px;font-family:'DM Sans',sans-serif;font-size:12.5px;color:var(--ink);outline:none;transition:all .2s;background:var(--bg);}
+.cp-inp input:focus{border-color:var(--gold);}
+.cp-send{background:var(--ink);border:none;border-radius:8px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--gold-l);font-size:13px;transition:all .17s;flex-shrink:0;}
+.cp-send:hover{background:#2A3050;}
+.cp-typing{display:flex;gap:4px;align-items:center;padding:10px 13px;background:var(--white);border:1px solid var(--border);border-radius:4px 11px 11px 11px;align-self:flex-start;box-shadow:var(--sh);}
+.cp-typing span{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:td 1.2s infinite;}
+.cp-typing span:nth-child(2){animation-delay:.2s;}
+.cp-typing span:nth-child(3){animation-delay:.4s;}
+
+@media(max-width:960px){.steps,.tgrid,.roadgrid{grid-template-columns:repeat(2,1fr);}.pgrid,.b2bgrid,.kragrid{grid-template-columns:repeat(2,1fr);}.pgridp{grid-template-columns:repeat(2,1fr);}.ai-inner{grid-template-columns:1fr;}.calc-inner{grid-template-columns:1fr;}.hero h1{font-size:34px;}.tgridq{grid-template-columns:1fr 1fr;}}
+@media(max-width:600px){.steps,.tgrid,.pgrid,.pgridp,.b2bgrid,.kragrid,.roadgrid{grid-template-columns:1fr;}.tgridq{grid-template-columns:1fr;}.hstats{gap:20px;}.hero h1{font-size:26px;}.dlrow{grid-template-columns:1.5fr 1fr;}.dlp{display:none;}.channels{gap:12px;}.chat-panel{width:calc(100vw - 32px);right:16px;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="lmark">TL</div>
+    <div>
+      <div class="lname">TAX<span>LINGO</span></div>
+      <div class="ltag">Kenya Tax Assistant</div>
+    </div>
+  </div>
+  <div class="hnav">
+    <button class="hnb hnb-outline" onclick="scroll2('how')">How It Works</button>
+    <button class="hnb hnb-outline" onclick="scroll2('pricing')">Pricing</button>
+    <button class="hnb hnb-outline" onclick="scroll2('b2b')">For Business</button>
+    <button class="hnb hnb-gold" onclick="scroll2('calc')">Try Calculator</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="htag"><span class="ldot"></span> KRA-Aligned · Finance Act 2025 · eTIMS Ready</div>
+  <h1>If You Can Describe<br>Your Income,<br><em>We'll Handle the Tax.</em></h1>
+  <p>TAXLINGO is Kenya's first AI tax assistant — trained on Kenyan tax law, iTax workflows, and the Finance Act. Plain language. Exact KES figures. Zero jargon.</p>
+  <div class="hbtns">
+    <button class="hbtn hbtn-primary" onclick="scroll2('calc')">🔢 Calculate My Tax</button>
+    <button class="hbtn hbtn-green" onclick="openChatPanel()">💬 Ask TAXLINGO</button>
+    <button class="hbtn hbtn-secondary" onclick="scroll2('profiles')">👤 Find My Profile</button>
+  </div>
+  <div class="hstats">
+    <div class="hstat"><div class="hstat-n">8</div><div class="hstat-l">Tax Types Covered</div></div>
+    <div class="hstat"><div class="hstat-n">7</div><div class="hstat-l">Taxpayer Profiles</div></div>
+    <div class="hstat"><div class="hstat-n">3</div><div class="hstat-l">Access Channels</div></div>
+    <div class="hstat"><div class="hstat-n">KES 0</div><div class="hstat-l">To Get Started</div></div>
+  </div>
+</div>
+
+<!-- CHANNELS BANNER -->
+<div class="channels">
+  <div class="ch"><span class="ch-ico">🌐</span><span>Web App</span></div>
+  <span class="ch-sep">·</span>
+  <div class="ch"><span class="ch-ico">💬</span><span>WhatsApp</span></div>
+  <span class="ch-sep">·</span>
+  <div class="ch"><span class="ch-ico">📱</span><span>USSD *XXX#</span></div>
+  <span class="ch-sep">·</span>
+  <div class="ch" style="font-size:12px;color:rgba(26,29,38,.6);">Meet taxpayers where they already are — no app download required</div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <span class="sec-tag">How It Works</span>
+  <h2 class="sec-title">Four Steps to Tax Clarity</h2>
+  <p class="sec-sub">Whether you're filing PAYE, VAT, or rental income tax — TAXLINGO breaks it down in four simple steps, on any device.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">STEP 01</div>
+      <span class="step-ico">👤</span>
+      <div class="step-title">Describe Your Situation</div>
+      <div class="step-desc">Tell TAXLINGO your income type — salary, business, rental, gig work. No tax knowledge required. Plain language in English or Swahili.</div>
+    </div>
+    <div class="step">
+      <div class="step-n">STEP 02</div>
+      <span class="step-ico">🔢</span>
+      <div class="step-title">Get Your Exact Figures</div>
+      <div class="step-desc">Input your monthly salary, turnover, or rental income. TAXLINGO computes your precise PAYE, VAT, TOT, or rental tax in KES instantly.</div>
+    </div>
+    <div class="step">
+      <div class="step-n">STEP 03</div>
+      <span class="step-ico">📋</span>
+      <div class="step-title">Follow Your Filing Guide</div>
+      <div class="step-desc">Get a step-by-step iTax walkthrough tailored to your situation — exactly what to click, fill, and submit. Even nil returns covered.</div>
+    </div>
+    <div class="step">
+      <div class="step-n">STEP 04</div>
+      <span class="step-ico">✅</span>
+      <div class="step-title">File with Confidence</div>
+      <div class="step-desc">Go to KRA iTax armed with correct figures. Upgrade to Live Expert Review for a licensed CPA to verify before you submit.</div>
+    </div>
+  </div>
+</section>
+
+<!-- AI ASSISTANT SECTION -->
+<div class="ai-sec" id="assistant">
+  <div class="ai-inner">
+    <div class="ai-info">
+      <span class="sec-tag">The AI Assistant</span>
+      <h2 class="sec-title">TAXLINGO Understands<br>Your Tax Situation</h2>
+      <p>Built specifically on Kenyan tax law, iTax workflows, KRA guidance and every Finance Act — TAXLINGO is not a generic AI. It knows the difference between TOT and VAT registration thresholds, how WHT credits work, and exactly what to click on iTax.</p>
+      <div class="ai-caps">
+        <div class="ai-cap"><div class="ai-cap-ico">🧮</div><div><div class="ai-cap-t">Tax Obligation Assessment</div><div class="ai-cap-d">Determines which taxes apply based on your income profile — PAYE, VAT, TOT, MRI, WHT</div></div></div>
+        <div class="ai-cap"><div class="ai-cap-ico">🗣️</div><div><div class="ai-cap-t">Plain-Language + Swahili</div><div class="ai-cap-d">Translates KRA tax law into simple Kenyan English and Swahili — no jargon, no confusion</div></div></div>
+        <div class="ai-cap"><div class="ai-cap-ico">📄</div><div><div class="ai-cap-t">P9 Form & Document Analysis</div><div class="ai-cap-d">Upload your P9, invoices or financial records — TAXLINGO prepares your accurate tax figures</div></div></div>
+        <div class="ai-cap"><div class="ai-cap-ico">⚠️</div><div><div class="ai-cap-t">Penalty & Deadline Alerts</div><div class="ai-cap-d">Notifies you of upcoming filing deadlines and explains the exact consequences of missing them</div></div></div>
+      </div>
+      <div class="ai-channels">
+        <button class="aich aich-web" onclick="openChatPanel()">🌐 Try Web Assistant</button>
+        <button class="aich aich-wa">💬 WhatsApp</button>
+        <button class="aich aich-ussd">📱 USSD *XXX#</button>
+      </div>
+    </div>
+    <div class="assistant-widget" id="demo-widget">
+      <div class="aw-header">
+        <div class="aw-av">TL</div>
+        <div><div class="aw-name">TAXLINGO Assistant</div><div class="aw-status"><span class="ldot"></span>Online · Kenya Tax Law</div></div>
+      </div>
+      <div class="aw-msgs" id="aw-msgs">
+        <div class="aw-msg ai">Habari! 👋 I'm TAXLINGO — your Kenyan tax assistant. Tell me about your income and I'll tell you exactly what taxes you owe and how to file. What's your situation?</div>
+      </div>
+      <div class="aw-quick" id="aw-quick">
+        <button class="aw-qbtn" onclick="awSend('I am a salaried employee earning KES 85,000/month')">👔 I'm employed</button>
+        <button class="aw-qbtn" onclick="awSend('I own a small business with about KES 6M annual turnover')">🏪 I run an SME</button>
+        <button class="aw-qbtn" onclick="awSend('I collect KES 45,000/month in rent')">🏠 I'm a landlord</button>
+        <button class="aw-qbtn" onclick="awSend('I freelance and clients deduct 5% from my invoices')">💻 I freelance</button>
+      </div>
+      <div class="aw-inp">
+        <input type="text" id="aw-inp" placeholder="Type your question or situation..." onkeydown="if(event.key==='Enter')awSend()">
+        <button class="aw-send" onclick="awSend()">➤</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAX TYPES -->
+<div class="ttypes-sec" id="taxes">
+  <div class="ttypes">
+    <span class="sec-tag">What We Cover</span>
+    <h2 class="sec-title" style="color:#fff">Every Major Kenyan Tax</h2>
+    <p class="sec-sub">All rates current as of Finance Act 2025. Click any tax for a full plain-language explainer.</p>
+    <div class="tgrid">
+      <div class="tcard" onclick="openModal('paye')"><div class="tcard-ico">👔</div><div class="tcard-name">PAYE</div><div class="tcard-rate">10% – 35%</div><div class="tcard-desc">Pay As You Earn, deducted from salaries monthly. Banded rates with KES 2,400 personal relief.</div></div>
+      <div class="tcard" onclick="openModal('vat')"><div class="tcard-ico">🧾</div><div class="tcard-name">VAT</div><div class="tcard-rate">16%</div><div class="tcard-desc">Mandatory for businesses with annual turnover above KES 5M. File by 20th of every month.</div></div>
+      <div class="tcard" onclick="openModal('tot')"><div class="tcard-ico">🏪</div><div class="tcard-name">Turnover Tax (TOT)</div><div class="tcard-rate">1.5%</div><div class="tcard-desc">For businesses KES 1M–25M annual turnover. Simpler, lower-cost alternative to income tax.</div></div>
+      <div class="tcard" onclick="openModal('mri')"><div class="tcard-ico">🏠</div><div class="tcard-name">Rental Income (MRI)</div><div class="tcard-rate">10%</div><div class="tcard-desc">Flat 10% of gross monthly rent. No deductions. File by 20th of each month.</div></div>
+      <div class="tcard" onclick="openModal('wht')"><div class="tcard-ico">🤝</div><div class="tcard-name">Withholding Tax</div><div class="tcard-rate">5% – 10%</div><div class="tcard-desc">Deducted at source by the paying party. Claimable as advance tax credit in your annual return.</div></div>
+      <div class="tcard" onclick="openModal('corp')"><div class="tcard-ico">🏢</div><div class="tcard-name">Corporation Tax</div><div class="tcard-rate">30%</div><div class="tcard-desc">Tax on company profits. Quarterly installments due 20th of months 4, 6, 9, and 12.</div></div>
+      <div class="tcard" onclick="openModal('cgt')"><div class="tcard-ico">🏗️</div><div class="tcard-name">Capital Gains Tax</div><div class="tcard-rate">5%</div><div class="tcard-desc">Charged on net gain from sale of land or property. Does not apply to NSE shares.</div></div>
+      <div class="tcard" onclick="openModal('dst')"><div class="tcard-ico">🌐</div><div class="tcard-name">Digital Services Tax</div><div class="tcard-rate">3%</div><div class="tcard-desc">For non-resident digital service providers earning from Kenyan users. Monthly filing required.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILES -->
+<section class="section" id="profiles">
+  <span class="sec-tag">Taxpayer Profiles</span>
+  <h2 class="sec-title">Find Your Filing Profile</h2>
+  <p class="sec-sub">TAXLINGO adapts entirely to your situation. Select your profile for a personalised tax guide.</p>
+  <div class="pgrid">
+    <div class="pcard" onclick="openProfile('salaried')"><span class="pcard-arrow">→</span><div class="pcard-ico">👔</div><div class="pcard-title">Salaried Employee</div><div class="pcard-desc">Your employer deducts PAYE monthly but you still need to file annual returns by 30 June every year.</div><div class="ptax-chips"><span class="ptchip">PAYE</span><span class="ptchip">Annual Returns</span><span class="ptchip">P9 Form</span></div></div>
+    <div class="pcard" onclick="openProfile('sme')"><span class="pcard-arrow">→</span><div class="pcard-ico">🏪</div><div class="pcard-title">Small Business (SME)</div><div class="pcard-desc">Monthly filings, eTIMS invoicing, staff PAYE and VAT or TOT depending on your annual turnover.</div><div class="ptax-chips"><span class="ptchip">TOT / VAT</span><span class="ptchip">eTIMS</span><span class="ptchip">Corp Tax</span></div></div>
+    <div class="pcard" onclick="openProfile('freelancer')"><span class="pcard-arrow">→</span><div class="pcard-ico">💻</div><div class="pcard-title">Freelancer / Consultant</div><div class="pcard-desc">Clients deduct 5% WHT from your invoices. Learn how to reclaim it in your annual return.</div><div class="ptax-chips"><span class="ptchip">WHT Credit</span><span class="ptchip">Income Tax</span><span class="ptchip">TOT</span></div></div>
+    <div class="pcard" onclick="openProfile('landlord')"><span class="pcard-arrow">→</span><div class="pcard-ico">🏠</div><div class="pcard-title">Landlord / Property Owner</div><div class="pcard-desc">Pay 10% flat rental income tax on gross monthly rent. File by the 20th of every month.</div><div class="ptax-chips"><span class="ptchip">MRI</span><span class="ptchip">eTIMS</span><span class="ptchip">Annual Returns</span></div></div>
+    <div class="pcard" onclick="openProfile('firsttime')"><span class="pcard-arrow">→</span><div class="pcard-ico">🆕</div><div class="pcard-title">First-Time Filer</div><div class="pcard-desc">Brand new to KRA? Even nil returns must be filed. We'll get you started from scratch — no jargon.</div><div class="ptax-chips"><span class="ptchip">KRA PIN</span><span class="ptchip">Nil Return</span><span class="ptchip">iTax Setup</span></div></div>
+    <div class="pcard" onclick="openProfile('gigworker')"><span class="pcard-arrow">→</span><div class="pcard-ico">🚗</div><div class="pcard-title">Gig Worker</div><div class="pcard-desc">Multiple income streams from Uber, Bolt, Upwork or delivery apps. Declare everything correctly.</div><div class="ptax-chips"><span class="ptchip">Income Tax</span><span class="ptchip">Digital Tax</span><span class="ptchip">TOT</span></div></div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<div class="calc-sec" id="calc">
+  <div class="calc-inner">
+    <div class="calc-info">
+      <span class="sec-tag">Live Calculator</span>
+      <h2 class="sec-title" style="font-size:26px">Compute Your Tax Instantly</h2>
+      <p style="font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:22px;">Enter your income details and get an immediate KES breakdown — no sign-up needed. Covers PAYE, rental income tax, and TOT.</p>
+      <div style="background:var(--gold-pale);border:1.5px solid var(--gold-br);border-left:3px solid var(--gold);border-radius:10px;padding:14px 16px;font-size:12.5px;color:var(--ink2);line-height:1.7;"><strong>💡 Note:</strong> This calculator is for estimation only. Always verify with a licensed tax professional for official KRA submissions.</div>
+    </div>
+    <div class="calc-box">
+      <div class="calc-title">🔢 Tax Calculator</div>
+      <div style="font-size:11.5px;color:var(--muted);margin-bottom:18px;">Finance Act 2025 rates</div>
+      <div class="cinp-group">
+        <label class="cinp-label">Tax Type</label>
+        <select class="cinp" id="ctax" onchange="updCalc()">
+          <option value="paye">PAYE (Salaried Employee)</option>
+          <option value="rental">Rental Income Tax (MRI)</option>
+          <option value="tot">Turnover Tax (TOT)</option>
+        </select>
+      </div>
+      <div class="cinp-group">
+        <label class="cinp-label" id="cl1">Gross Monthly Salary (KES)</label>
+        <input class="cinp" type="number" id="cv1" placeholder="e.g. 85000" min="0">
+      </div>
+      <div class="cinp-group" id="cg2">
+        <label class="cinp-label" id="cl2">Monthly NSSF Contribution (KES)</label>
+        <input class="cinp" type="number" id="cv2" placeholder="e.g. 2160" min="0">
+      </div>
+      <button class="cbtn" onclick="calcTax()">Calculate My Tax →</button>
+      <div class="cresult" id="cresult"></div>
+    </div>
+  </div>
+</div>
+
+<!-- DEADLINES -->
+<section class="section">
+  <span class="sec-tag">Key Deadlines 2025/2026</span>
+  <h2 class="sec-title">When to File & Pay</h2>
+  <p class="sec-sub" style="margin-bottom:28px;">Missing KRA deadlines triggers immediate penalties. Mark these dates now.</p>
+  <div class="dltable">
+    <div class="dlrow head"><div class="dlhd">Tax / Filing</div><div class="dlhd">Deadline</div><div class="dlhd">Penalty (late filing)</div><div class="dlhd">Urgency</div></div>
+    <div class="dlrow"><div><div class="dln">Individual Annual Returns</div><div class="dlw">All PIN holders incl. nil</div></div><div class="dld dlt-s">30 Jun 2026</div><div class="dlp">KES 2,000 or 5% of tax</div><div style="font-size:11.5px;color:#B07000;font-weight:600;">⚠ Soon</div></div>
+    <div class="dlrow"><div><div class="dln">Corporate Annual Returns</div><div class="dlw">Dec FY companies</div></div><div class="dld dlt-s">30 Jun 2026</div><div class="dlp">KES 20,000 or 5% of tax</div><div style="font-size:11.5px;color:#B07000;font-weight:600;">⚠ Soon</div></div>
+    <div class="dlrow"><div><div class="dln">Monthly PAYE</div><div class="dlw">Employers remit staff PAYE</div></div><div class="dld dlt-r">9th each month</div><div class="dlp">5% + 1% per month</div><div style="font-size:11.5px;color:var(--green);font-weight:600;">● Recurring</div></div>
+    <div class="dlrow"><div><div class="dln">VAT / TOT Returns</div><div class="dlw">All VAT and TOT registrants</div></div><div class="dld dlt-r">20th each month</div><div class="dlp">KES 10,000 or 5%</div><div style="font-size:11.5px;color:var(--green);font-weight:600;">● Recurring</div></div>
+    <div class="dlrow"><div><div class="dln">Rental Income Tax (MRI)</div><div class="dlw">All landlords</div></div><div class="dld dlt-r">20th each month</div><div class="dlp">5% + 1% per month</div><div style="font-size:11.5px;color:var(--green);font-weight:600;">● Recurring</div></div>
+    <div class="dlrow"><div><div class="dln">Corp Tax Installments</div><div class="dlw">Quarterly (all companies)</div></div><div class="dld dlt-r">20th: Apr/Jun/Sep/Dec</div><div class="dlp">20% on unpaid installment</div><div style="font-size:11.5px;color:var(--green);font-weight:600;">● Recurring</div></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<div class="price-sec" id="pricing">
+  <div class="price-inner">
+    <span class="sec-tag">Pricing Plans</span>
+    <h2 class="sec-title">Pick Your Level of Support</h2>
+    <p class="sec-sub">From free self-service tools to full CPA-assisted filing — a plan for every Kenyan taxpayer.</p>
+    <div class="pgridp">
+      <div class="pplancard">
+        <div class="pplan-ico">🆓</div>
+        <div class="pplan-name">Free Forever</div>
+        <div class="pplan-price">KES 0</div>
+        <div class="pplan-psub">Always free</div>
+        <ul class="pplan-feats">
+          <li><span class="pchk">✓</span>Nil returns guidance</li>
+          <li><span class="pchk">✓</span>Basic tax Q&A</li>
+          <li><span class="pchk">✓</span>Obligation checker</li>
+          <li><span class="pchk">✓</span>PIN registration help</li>
+          <li><span class="pchk">✓</span>All 8 tax explainers</li>
+        </ul>
+        <button class="ppbtn">Get Started Free</button>
+      </div>
+      <div class="pplancard">
+        <div class="pplan-ico">👤</div>
+        <div class="pplan-name">Personal Pro</div>
+        <div class="pplan-price">KES 499</div>
+        <div class="pplan-psub">Per year</div>
+        <ul class="pplan-feats">
+          <li><span class="pchk">✓</span>PAYE computation</li>
+          <li><span class="pchk">✓</span>P9 upload & analysis</li>
+          <li><span class="pchk">✓</span>Rental income tax (MRI)</li>
+          <li><span class="pchk">✓</span>WHT tracking</li>
+          <li><span class="pchk">✓</span>Deadline alerts</li>
+        </ul>
+        <button class="ppbtn">Get Personal Pro</button>
+      </div>
+      <div class="pplancard featured">
+        <div class="fbadge">Most Popular</div>
+        <div class="pplan-ico">🏪</div>
+        <div class="pplan-name">Business Starter</div>
+        <div class="pplan-price">KES 1,999</div>
+        <div class="pplan-psub">Per year</div>
+        <ul class="pplan-feats">
+          <li><span class="pchk">✓</span>TOT/VAT assessment</li>
+          <li><span class="pchk">✓</span>Monthly filing support</li>
+          <li><span class="pchk">✓</span>eTIMS invoice guidance</li>
+          <li><span class="pchk">✓</span>Record-keeping prompts</li>
+          <li><span class="pchk">✓</span>Expert chat support</li>
+        </ul>
+        <button class="ppbtn">Get Business Starter</button>
+      </div>
+      <div class="pplancard">
+        <div class="pplan-ico">🏆</div>
+        <div class="pplan-name">SME Pro</div>
+        <div class="pplan-price">KES 7,999</div>
+        <div class="pplan-psub">Per year</div>
+        <ul class="pplan-feats">
+          <li><span class="pchk">✓</span>Full multi-tax compliance</li>
+          <li><span class="pchk">✓</span>Annual returns support</li>
+          <li><span class="pchk">✓</span>Document storage</li>
+          <li><span class="pchk">✓</span>Audit preparation</li>
+          <li><span class="pchk">✓</span>Dedicated CPA review</li>
+        </ul>
+        <button class="ppbtn">Get SME Pro</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- B2B -->
+<div class="b2b-sec" id="b2b">
+  <div class="b2b-inner">
+    <span class="sec-tag">For Organisations</span>
+    <h2 class="sec-title">TAXLINGO for Business & Institutions</h2>
+    <p class="sec-sub" style="margin-bottom:36px;">High-margin B2B partnerships for tax firms, SACCOs, MFIs, NGOs and universities — white-label, API, or bulk licence.</p>
+    <div class="b2bgrid">
+      <div class="b2bcard"><div class="b2bcard-ico">📊</div><div class="b2bcard-title">Tax Agents & Accounting Firms</div><div class="b2bcard-desc">White-label TAXLINGO as a client-facing pre-filing tool. Reduce manual computation time and serve more clients at higher margin.</div><div class="b2btag">KES 5K–25K / month</div></div>
+      <div class="b2bcard"><div class="b2bcard-ico">🤝</div><div class="b2bcard-title">SACCOs & Cooperatives</div><div class="b2bcard-desc">Embed TAXLINGO as a member financial literacy benefit. Bulk access licences for your entire membership base.</div><div class="b2btag">KES 50K–500K / year</div></div>
+      <div class="b2bcard"><div class="b2bcard-ico">🏦</div><div class="b2bcard-title">MFIs & Fintechs</div><div class="b2bcard-desc">API integration — embed TAXLINGO's tax assessment engine into loan applications, M-Pesa for Business, or accounting apps.</div><div class="b2btag">Per API Call</div></div>
+      <div class="b2bcard"><div class="b2bcard-ico">🌍</div><div class="b2bcard-title">NGOs & Development Programmes</div><div class="b2bcard-desc">Programme licences for organisations supporting MSME development — TAXLINGO as a training and compliance tool for beneficiaries.</div><div class="b2btag">Programme Licence</div></div>
+      <div class="b2bcard"><div class="b2bcard-ico">🎓</div><div class="b2bcard-title">Universities & Hubs</div><div class="b2bcard-desc">Campus licences for entrepreneurship hubs and business schools. Equip students and incubatees with real compliance tools.</div><div class="b2btag">Campus Licence</div></div>
+      <div class="b2bcard" style="background:var(--ink);border-color:rgba(196,154,10,.3);cursor:pointer;" onclick="scroll2('kra')">
+        <div class="b2bcard-ico">🏛️</div>
+        <div class="b2bcard-title" style="color:#fff">KRA / Government Partnership</div>
+        <div class="b2bcard-desc" style="color:rgba(255,255,255,.5);">TAXLINGO is positioned as the citizen-facing complement to KRA's Data Analytics CoE, DTAS, and Spatial Tax Intelligence System.</div>
+        <div style="font-size:11.5px;color:var(--gold-l);margin-top:10px;font-weight:600;">See KRA alignment →</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KRA ALIGNMENT -->
+<div class="kra-sec" id="kra">
+  <div class="kra-inner">
+    <span class="sec-tag">Strategic Alignment</span>
+    <h2 class="sec-title">Built to Complement KRA's Investments</h2>
+    <p class="sec-sub">TAXLINGO is not positioned against KRA — it is the citizen-facing layer that makes every KRA investment more effective. Three active KRA tenders directly validate TAXLINGO's role.</p>
+    <div class="kragrid" style="margin-top:36px;">
+      <div class="kracard">
+        <div class="kra-badge">KRA Initiative</div>
+        <div class="kracard-title">Data Analytics Centre of Excellence</div>
+        <div class="kracard-desc">KRA is building AI risk profiling, fraud detection, and personalised taxpayer experiences. TAXLINGO is the citizen-facing personalised experience layer — converting high-risk taxpayers into voluntary compliers before enforcement is needed.</div>
+        <div class="kracard-link">TAXLINGO Role → Voluntary Compliance Engine</div>
+      </div>
+      <div class="kracard">
+        <div class="kra-badge">KRA Initiative</div>
+        <div class="kracard-title">Digital Tax Administration System (DTAS)</div>
+        <div class="kracard-desc">KRA's API-first, mobile-first iTax replacement. TAXLINGO becomes the first certified third-party app on DTAS APIs — extending KRA's reach to users who still need guided, conversational support beyond the portal UI.</div>
+        <div class="kracard-link">TAXLINGO Role → First DTAS Third-Party App</div>
+      </div>
+      <div class="kracard">
+        <div class="kra-badge">KRA Initiative</div>
+        <div class="kracard-title">Spatial Tax Intelligence System (STIS)</div>
+        <div class="kracard-desc">KRA uses satellite imagery and GIS to identify unregistered landlords and informal businesses. TAXLINGO is the onboarding tool for the taxpayers STIS discovers — turning detected non-compliers into registered, filing taxpayers.</div>
+        <div class="kracard-link">TAXLINGO Role → Informal Economy Onboarding</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ROADMAP -->
+<section class="section road-sec">
+  <span class="sec-tag">Product Roadmap</span>
+  <h2 class="sec-title">What's Coming</h2>
+  <p class="sec-sub" style="margin-bottom:36px;">From MVP to regional scale — a four-phase build that deepens capability and expands reach across East Africa.</p>
+  <div class="roadgrid">
+    <div class="roadcard ph1">
+      <span class="road-ph">Phase 1 · MVP · Now</span>
+      <div class="road-title">Core Tax Assistant</div>
+      <ul class="road-items">
+        <li><div class="road-dot"></div>Tax obligation checker</li>
+        <li><div class="road-dot"></div>PAYE, TOT, VAT, MRI computation</li>
+        <li><div class="road-dot"></div>Step-by-step iTax guide</li>
+        <li><div class="road-dot"></div>Nil returns assistant</li>
+        <li><div class="road-dot"></div>Web + WhatsApp + USSD</li>
+      </ul>
+    </div>
+    <div class="roadcard ph2">
+      <span class="road-ph">Phase 2 · Months 6–12</span>
+      <div class="road-title">Deepening</div>
+      <ul class="road-items">
+        <li><div class="road-dot"></div>Compliance risk scorecard</li>
+        <li><div class="road-dot"></div>KRA letter explainer</li>
+        <li><div class="road-dot"></div>Landlord & rental module</li>
+        <li><div class="road-dot"></div>WhatsApp & USSD channels</li>
+        <li><div class="road-dot"></div>P9 document upload & analysis</li>
+      </ul>
+    </div>
+    <div class="roadcard ph3">
+      <span class="road-ph">Phase 3 · Months 12–24</span>
+      <div class="road-title">B2B & Integration</div>
+      <ul class="road-items">
+        <li><div class="road-dot"></div>Tax Agent CRM module</li>
+        <li><div class="road-dot"></div>DTAS API integration</li>
+        <li><div class="road-dot"></div>Document storage & audit trail</li>
+        <li><div class="road-dot"></div>KRA anonymised insights data</li>
+        <li><div class="road-dot"></div>Business financial health score</li>
+      </ul>
+    </div>
+    <div class="roadcard ph4">
+      <span class="road-ph">Phase 4 · Months 24–36</span>
+      <div class="road-title">East Africa Scale</div>
+      <ul class="road-items">
+        <li><div class="road-dot"></div>Uganda (URA / e-Tax)</li>
+        <li><div class="road-dot"></div>Tanzania (TRA / e-Filing)</li>
+        <li><div class="road-dot"></div>Rwanda (RRA / irembo)</li>
+        <li><div class="road-dot"></div>Embedded finance layer</li>
+        <li><div class="road-dot"></div>MFI credit scoring integration</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="cmp-sec">
+  <span class="sec-tag">Competitive Landscape</span>
+  <h2 class="sec-title">An Uncontested Space</h2>
+  <p class="sec-sub" style="margin-bottom:28px;">No direct competitor exists for Kenya-specific, citizen-facing AI tax assistance. TAXLINGO operates in a completely uncontested space.</p>
+  <table class="cmptbl">
+    <thead>
+      <tr><th>Alternative</th><th class="hl">TAXLINGO</th><th>KRA iTax (Direct)</th><th>TurboTax / H&R Block</th><th>Local Tax Agents</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="feat">Kenya-specific</td><td class="hl"><span class="cyes">✓ Built for Kenya</span></td><td><span class="cyes">✓ Yes</span></td><td><span class="cno">✗ US only</span></td><td><span class="cyes">✓ Yes</span></td></tr>
+      <tr><td class="feat">Plain-language guidance</td><td class="hl"><span class="cyes">✓ English & Swahili</span></td><td><span class="cno">✗ Complex UI</span></td><td>English only, US law</td><td>Varies widely</td></tr>
+      <tr><td class="feat">Instant tax computation</td><td class="hl"><span class="cyes">✓ Real-time KES</span></td><td><span class="cno">✗ No</span></td><td>US figures only</td><td><span class="cno">✗ Manual, slow</span></td></tr>
+      <tr><td class="feat">Free tier available</td><td class="hl"><span class="cyes">✓ KES 0</span></td><td><span class="cyes">✓ Yes</span></td><td>Limited free tier</td><td><span class="cno">✗ KES 2K–20K+</span></td></tr>
+      <tr><td class="feat">Informal economy support</td><td class="hl"><span class="cyes">✓ USSD + WhatsApp</span></td><td><span class="cno">✗ Smartphone required</span></td><td><span class="cno">✗ No</span></td><td>In-person only</td></tr>
+      <tr><td class="feat">iTax step-by-step guide</td><td class="hl"><span class="cyes">✓ Detailed</span></td><td>Self-navigate</td><td><span class="cno">✗ No</span></td><td>Sometimes</td></tr>
+      <tr><td class="feat">24/7 availability</td><td class="hl"><span class="cyes">✓ Always on</span></td><td><span class="cyes">✓ Yes</span></td><td><span class="cyes">✓ Yes</span></td><td><span class="cno">✗ Office hours</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- TESTIMONIALS -->
+<div class="testi-sec">
+  <div class="testi-inner">
+    <span class="sec-tag" style="text-align:center;display:block">What Kenyans Say</span>
+    <h2 class="sec-title" style="text-align:center;margin-bottom:8px">Trusted by Taxpayers Across Kenya</h2>
+    <p style="text-align:center;color:var(--muted);font-size:14px;margin-bottom:36px;">From Nairobi to Kisumu — TAXLINGO is making tax filing less stressful.</p>
+    <div class="tgridq">
+      <div class="qcard"><div class="qstars">★★★★★</div><div class="qtxt">"I had no idea my 5% WHT deductions were credits I could reclaim. TAXLINGO explained it in two minutes. I got back KES 23,000 I didn't know I was owed!"</div><div class="qaut"><div class="qav">💻</div><div><div class="qaname">James M.</div><div class="qarole">Freelance Graphic Designer, Nairobi</div></div></div></div>
+      <div class="qcard"><div class="qstars">★★★★★</div><div class="qtxt">"My previous tax agent charged KES 8,000 and never explained anything. With TAXLINGO I understood exactly what I was filing and paid less than KES 2,000 total."</div><div class="qaut"><div class="qav">🏪</div><div><div class="qaname">Wanjiku N.</div><div class="qarole">SME Owner, Thika</div></div></div></div>
+      <div class="qcard"><div class="qstars">★★★★★</div><div class="qtxt">"First time filing ever. I was terrified. But TAXLINGO walked me through iTax in 30 minutes. Even my nil return was done correctly — and it was completely free!"</div><div class="qaut"><div class="qav">🆕</div><div><div class="qaname">Brian O.</div><div class="qarole">Recent Graduate, Mombasa</div></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-sec">
+  <h2>Stop Dreading Tax Season.<br><em>Start Filing with Confidence.</em></h2>
+  <p>Join thousands of Kenyans who now file their KRA returns correctly, on time, and without confusion.</p>
+  <div class="ctabtns">
+    <button class="hbtn hbtn-primary" onclick="scroll2('calc')">🔢 Try the Free Calculator</button>
+    <button class="hbtn hbtn-green" onclick="openChatPanel()">💬 Ask TAXLINGO Now</button>
+    <button class="hbtn hbtn-secondary" onclick="scroll2('profiles')">👤 Find My Profile</button>
+  </div>
+</div>
+
+<footer>
+  <div class="ftxt">
+    TAXLINGO is for information purposes only and does not constitute professional tax advice.<br>
+    Always verify critical filings with a licensed tax professional · KRA Helpline: <a href="#">0800 720 469</a> (toll-free)<br><br>
+    © 2026 TAXLINGO · Qubit Hub Demo · Finance Act 2025 · <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">B2B Enquiries</a>
+  </div>
+</footer>
+
+<!-- FLOATING CHAT BUTTON -->
+<div class="chat-fab">
+  <div class="chat-panel" id="chatPanel">
+    <div class="cp-head">
+      <div class="cp-av">TL</div>
+      <div><div class="cp-title">TAXLINGO Assistant</div><div class="cp-sub"><span class="ldot"></span>Online · Kenya Tax</div></div>
+      <button class="cp-close" onclick="closeChatPanel()">✕</button>
+    </div>
+    <div class="cp-msgs" id="cp-msgs">
+      <div class="cp-msg ai">Habari! 👋 I'm TAXLINGO. Tell me about your income situation — salary, business, rental or freelance — and I'll explain your tax obligations in plain language.</div>
+    </div>
+    <div class="cp-quick" id="cp-quick">
+      <button class="cp-qbtn" onclick="cpSend('I earn a salary of KES 85,000/month')">👔 Salaried</button>
+      <button class="cp-qbtn" onclick="cpSend('I run a small business')">🏪 Business</button>
+      <button class="cp-qbtn" onclick="cpSend('I collect rent monthly')">🏠 Landlord</button>
+      <button class="cp-qbtn" onclick="cpSend('I freelance for multiple clients')">💻 Freelancer</button>
+      <button class="cp-qbtn" onclick="cpSend('I have never filed KRA returns before')">🆕 First-timer</button>
+    </div>
+    <div class="cp-inp">
+      <input type="text" id="cp-inp" placeholder="Ask about your taxes..." onkeydown="if(event.key==='Enter')cpSend()">
+      <button class="cp-send" onclick="cpSend()">➤</button>
+    </div>
+  </div>
+  <div class="chat-fab-label" id="fab-label">💬 Ask TAXLINGO</div>
+  <button class="chat-fab-btn" onclick="toggleChat()" id="fab-btn">💬</button>
+</div>
+
+<!-- MODAL -->
+<div class="modal-ov" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modal-body"></div>
+</div>
+
+<script>
+const SYS=`You are TAXLINGO, an AI-powered Kenyan tax assistant. You explain KRA (Kenya Revenue Authority) tax obligations in plain, simple English — no jargon, no intimidation. You help individuals, SMEs, freelancers, gig workers, landlords, and informal businesses.
+
+PRINCIPLES:
+- Plain, friendly, jargon-free language. Use KES for monetary values.
+- Specific to Kenyan tax law, Finance Act 2025, KRA iTax and eTIMS.
+- When someone gives you income figures, compute their actual tax in KES.
+- Keep responses concise and conversational — this is a chat widget.
+
+KEY KENYAN TAX FACTS (2025/2026):
+PAYE Bands (monthly): 0-24K=10%; 24K-40,667=25%; 40,668-166,667=30%; 166,668-666,667=35%; over 666,667=35%. Personal Relief KES 2,400/month.
+VAT: 16% standard; mandatory registration if annual turnover >KES 5M; monthly 20th.
+TOT: 1.5% of gross sales; for businesses KES 1M-25M annual turnover; monthly 20th.
+Rental Income Tax (MRI): 10% gross monthly rent; monthly 20th; no deductions under MRI.
+WHT: Consultancy 5%; commercial rent 10%; dividends 5%.
+Corp Tax: Residents 30%. Installments: 20th of month 4,6,9,12.
+Penalties: Late filing individuals KES 2,000 or 5% of tax; companies KES 20,000 or 5%.
+eTIMS: Mandatory for VAT-registered businesses since January 2026.
+End with a clear next step the user should take.`;
+
+// ---- WIDGET CHAT (in AI section) ----
+let awMsgs=[],awBusy=false;
+async function awSend(preset){
+  const el=document.getElementById('aw-inp');
+  const t=preset||el.value.trim();
+  if(!t||awBusy)return;
+  document.getElementById('aw-quick').style.display='none';
+  addAwMsg('user',t);el.value='';
+  awMsgs.push({role:'user',content:t});
+  awBusy=true;const tid=awTyping();
+  try{const r=await callAI(awMsgs);removeTyping('aw-msgs',tid);addAwMsg('ai',r);awMsgs.push({role:'assistant',content:r});}
+  catch{removeTyping('aw-msgs',tid);addAwMsg('ai','Connection issue. Try again or call KRA on 0800 720 469.');}
+  finally{awBusy=false;}
+}
+function addAwMsg(r,t){
+  const c=document.getElementById('aw-msgs');
+  const d=document.createElement('div');d.className=`aw-msg ${r}`;
+  d.innerHTML=r==='ai'?fmtSimple(t):escHtml(t);
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+function awTyping(){
+  const c=document.getElementById('aw-msgs'),id='awt'+Date.now();
+  const d=document.createElement('div');d.className='aw-typing';d.id=id;
+  d.innerHTML='<span></span><span></span><span></span>';
+  c.appendChild(d);c.scrollTop=c.scrollHeight;return id;
+}
+
+// ---- FLOATING CHAT PANEL ----
+let cpMsgs=[],cpBusy=false;
+function toggleChat(){const p=document.getElementById('chatPanel');p.classList.toggle('open');if(p.classList.contains('open'))document.getElementById('cp-inp').focus();}
+function openChatPanel(){document.getElementById('chatPanel').classList.add('open');setTimeout(()=>document.getElementById('cp-inp').focus(),200);}
+function closeChatPanel(){document.getElementById('chatPanel').classList.remove('open');}
+async function cpSend(preset){
+  const el=document.getElementById('cp-inp');
+  const t=preset||el.value.trim();
+  if(!t||cpBusy)return;
+  document.getElementById('cp-quick').style.display='none';
+  addCpMsg('user',t);el.value='';
+  cpMsgs.push({role:'user',content:t});
+  cpBusy=true;const tid=cpTyping();
+  try{const r=await callAI(cpMsgs);removeCpTyping(tid);addCpMsg('ai',r);cpMsgs.push({role:'assistant',content:r});}
+  catch{removeCpTyping(tid);addCpMsg('ai','Connection issue. Try again or call KRA on 0800 720 469.');}
+  finally{cpBusy=false;}
+}
+function addCpMsg(r,t){
+  const c=document.getElementById('cp-msgs');
+  const d=document.createElement('div');d.className=`cp-msg ${r}`;
+  d.innerHTML=r==='ai'?fmtSimple(t):escHtml(t);
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+function cpTyping(){
+  const c=document.getElementById('cp-msgs'),id='cpt'+Date.now();
+  const d=document.createElement('div');d.className='cp-typing';d.id=id;
+  d.innerHTML='<span></span><span></span><span></span>';
+  c.appendChild(d);c.scrollTop=c.scrollHeight;return id;
+}
+function removeCpTyping(id){const e=document.getElementById(id);if(e)e.remove();}
+function removeTyping(cid,id){const e=document.getElementById(id);if(e)e.remove();}
+
+async function callAI(msgs){
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-5-20250929',max_tokens:500,system:SYS,messages:msgs})});
+  if(!r.ok)throw new Error();
+  const d=await r.json();return d.content[0].text;
+}
+
+function fmtSimple(t){
+  t=escHtml(t);
+  t=t.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
+  t=t.replace(/\*(.*?)\*/g,'<em>$1</em>');
+  t=t.replace(/\n/g,'<br>');
+  return t;
+}
+function escHtml(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+// ---- CALCULATOR ----
+function updCalc(){
+  const t=document.getElementById('ctax').value;
+  const g2=document.getElementById('cg2');
+  if(t==='paye'){document.getElementById('cl1').textContent='Gross Monthly Salary (KES)';document.getElementById('cv1').placeholder='e.g. 85000';g2.style.display='block';}
+  else if(t==='rental'){document.getElementById('cl1').textContent='Gross Monthly Rent Collected (KES)';document.getElementById('cv1').placeholder='e.g. 45000';g2.style.display='none';}
+  else{document.getElementById('cl1').textContent='Monthly Business Turnover (KES)';document.getElementById('cv1').placeholder='e.g. 150000';g2.style.display='none';}
+  document.getElementById('cresult').style.display='none';
+}
+function calcTax(){
+  const t=document.getElementById('ctax').value,v1=parseFloat(document.getElementById('cv1').value)||0,v2=parseFloat(document.getElementById('cv2').value)||0;
+  const res=document.getElementById('cresult');if(!v1){res.style.display='none';return;}
+  const fmt=n=>'KES '+Math.round(n).toLocaleString('en-KE');
+  let html='';
+  if(t==='paye'){
+    const gross=v1,nssf=Math.min(v2||2160,6000),taxable=Math.max(gross-nssf,0);
+    let tax=0,remaining=taxable;
+    const limits=[24000,40667,166667,666667,Infinity],rates=[.10,.25,.30,.35,.35];
+    let prev=0;
+    for(let i=0;i<limits.length;i++){const band=limits[i]-prev,chunk=Math.min(remaining,band);tax+=chunk*rates[i];remaining-=chunk;prev=limits[i];if(remaining<=0)break;}
+    const relief=2400,netTax=Math.max(tax-relief,0);
+    html+=row('Gross Salary',fmt(gross))+row('Less: NSSF',fmt(-nssf))+row('Taxable Income',fmt(taxable))+row('Gross Tax',fmt(tax))+row('Less: Personal Relief',fmt(-relief))+totRow('Net PAYE (Monthly)',fmt(netTax))+totRow('Take-Home Pay',fmt(gross-netTax-nssf));
+  }else if(t==='rental'){
+    const rent=v1,tax=rent*0.10;
+    html+=row('Gross Monthly Rent',fmt(rent))+row('MRI Rate','10% flat')+totRow('Monthly Rental Tax',fmt(tax))+totRow('Annual Rental Tax',fmt(tax*12));
+  }else{
+    const mo=v1,tot=mo*0.015;
+    html+=row('Monthly Turnover',fmt(mo))+row('TOT Rate','1.5% of gross sales')+totRow('Monthly TOT Due',fmt(tot))+totRow('Annual TOT Estimate',fmt(tot*12));
+  }
+  res.innerHTML=html;res.style.display='block';
+}
+const row=(l,v)=>`<div class="crrow"><span>${l}</span><span class="crval">${v}</span></div>`;
+const totRow=(l,v)=>`<div class="crrow tot"><span>${l}</span><span>${v}</span></div>`;
+
+// ---- MODALS ----
+const taxInfo={
+  paye:{title:'PAYE — Pay As You Earn',alert:'Collect your P9 form from your employer every January. You need it to file your annual return by 30 June.',steps:[{t:'What is PAYE?',d:'Pay As You Earn is deducted monthly from your salary by your employer before you receive your pay. It is Kenya\'s main form of income tax for employees.'},{t:'PAYE Bands (Monthly, 2025)',d:'KES 0–24,000: 10%<br>KES 24,001–40,667: 25%<br>KES 40,668–166,667: 30%<br>KES 166,668–666,667: 35%<br>Above KES 666,667: 35%'},{t:'Personal Relief',d:'Every employee gets a personal relief of KES 2,400 per month (KES 28,800 per year) which reduces your PAYE. Ensure your employer applies this.'},{t:'Annual Returns',d:'Even though your employer deducts PAYE, you must still file an annual income tax return on iTax by 30 June each year.'}]},
+  vat:{title:'VAT — Value Added Tax',alert:'eTIMS is mandatory for all VAT-registered businesses since January 2026. All invoices must go through the system.',steps:[{t:'What is VAT?',d:'VAT is charged at 16% on the sale of taxable goods and services. You charge it to your customers and remit the difference to KRA after deducting VAT paid on your purchases.'},{t:'VAT Registration Threshold',d:'You must register for VAT if your annual taxable turnover exceeds KES 5,000,000. You may register voluntarily below this threshold.'},{t:'Input vs Output VAT',d:'Output VAT = VAT you charge customers. Input VAT = VAT you paid on purchases. You remit the difference. If input exceeds output, claim a refund from KRA.'},{t:'Filing Deadline',d:'VAT returns must be filed by the 20th of each month via iTax. Failure attracts a penalty of KES 10,000 or 5% of the tax due — whichever is higher.'}]},
+  tot:{title:'TOT — Turnover Tax',alert:'If your turnover crosses KES 5M, you must also register for VAT. Both TOT and VAT will apply.',steps:[{t:'What is TOT?',d:'Turnover Tax is a simplified tax for small businesses with annual gross turnover between KES 1,000,000 and KES 25,000,000. It replaces income tax for eligible businesses.'},{t:'Rate',d:'TOT is charged at 1.5% of your gross monthly sales — not on profit. This makes it predictable and easy to calculate.'},{t:'Who Qualifies?',d:'Businesses earning KES 1M–25M annually. If you earn below KES 1M you may be exempt. Above KES 5M you must also register for VAT.'},{t:'Filing',d:'File and pay monthly by the 20th on iTax. Download the monthly TOT return Excel template, fill it in, and upload the zipped file.'}]},
+  mri:{title:'Rental Income Tax (MRI)',alert:'Even in months with zero rent collected, file a nil MRI return. Late filing attracts a 5% penalty plus 1% per month.',steps:[{t:'What is MRI?',d:'Monthly Rental Income tax is a final tax of 10% on the gross rent collected from your property. It applies to both residential and commercial landlords.'},{t:'No Deductions Allowed',d:'Under MRI, you cannot deduct any expenses such as repairs, mortgage interest or management fees. The tax is on gross rent only.'},{t:'Filing Deadline',d:'File and pay by the 20th of every month on iTax. Select "Monthly Rental Income" return type. Payment via KRA Paybill 222222.'},{t:'eTIMS Requirement',d:'Since January 2026, landlords receiving rent from businesses must issue eTIMS invoices. Individual residential tenants are currently exempt.'}]},
+  wht:{title:'Withholding Tax (WHT)',alert:'Always collect a WHT certificate from each client who deducts WHT. You need these to claim WHT credits in your annual return.',steps:[{t:'What is WHT?',d:'Withholding Tax is deducted at source by the paying party (your client) and remitted to KRA on your behalf. It is NOT an additional tax — it is an advance payment of your income tax.'},{t:'Key Rates',d:'Consultancy / Management Fees: 5%<br>Commercial Rent: 10%<br>Dividends (resident): 5%<br>Royalties: 5%'},{t:'It\'s an Advance Tax',d:'WHT deducted by your clients is credited against your annual income tax liability. If WHT exceeds your tax due, you get a refund or carry-forward credit.'},{t:'Claiming Your Credit',d:'In your annual income tax return on iTax, declare all WHT deducted under "Tax Credits". KRA matches this against WHT certificates filed by your clients.'}]},
+  corp:{title:'Corporation Tax',alert:'Underpayment of installments by more than 10% of the final tax attracts a 20% penalty on the shortfall.',steps:[{t:'Who Pays?',d:'All companies registered in Kenya — including limited companies, branches of foreign companies, and corporate bodies — pay Corporation Tax on their profits.'},{t:'Rates',d:'Resident companies: 30% of net profit. Non-resident companies (branch): 37.5%. Newly listed companies get reduced rates for 3–5 years.'},{t:'Installment Tax',d:'Companies must pay quarterly installments by the 20th of months 4, 6, 9, and 12 of their financial year. Each installment = 25% of estimated annual tax.'},{t:'Annual Return',d:'File annual corporation tax return within 6 months of financial year end. For December FY companies, this is 30 June of the following year.'}]},
+  cgt:{title:'Capital Gains Tax (CGT)',alert:'CGT is due before the title deed is transferred. Factor this into your sale negotiations as a seller cost.',steps:[{t:'What is CGT?',d:'Capital Gains Tax is charged at 5% on the net gain when you sell or transfer land, buildings, or property in Kenya. It applies to both residents and non-residents.'},{t:'What\'s Exempt?',d:'CGT does not apply to shares traded on the Nairobi Securities Exchange (NSE). Your principal private residence may be partially exempt — confirm with a tax advisor.'},{t:'Net Gain Calculation',d:'Net Gain = Sale Price minus Original Cost minus Allowable Improvements minus Selling Expenses. CGT = Net Gain × 5%.'},{t:'When to Pay',d:'CGT must be paid to KRA before or at the time of transfer/registration of the property at the lands registry. File via iTax Property Returns.'}]},
+  dst:{title:'Digital Services Tax (DST)',alert:'Kenyan content creators earning from YouTube, TikTok or Meta should declare this as business income under TOT or income tax — not DST.',steps:[{t:'Who Does It Apply To?',d:'DST applies to non-resident companies providing digital marketplace services to Kenyan users — such as streaming, app stores, ride-hailing platforms, and online advertising.'},{t:'Rate',d:'3% of the gross transaction value of digital services supplied to customers in Kenya.'},{t:'Kenyan Residents',d:'If you are a Kenyan resident earning from digital services, you are subject to normal income tax (PAYE, TOT, or Corp Tax) — not DST specifically.'},{t:'Filing',d:'Non-resident digital service providers must register with KRA, appoint a local tax representative, and file monthly returns by the 20th.'}]},
+};
+const profileInfo={
+  salaried:{title:'👔 Salaried Employee — Your Tax Guide',alert:'Even if your employer deducted full PAYE, you still must file annual returns. Failure costs a minimum KES 2,000 penalty.',steps:[{t:'Your Main Tax: PAYE',d:'Your employer deducts Pay As You Earn tax from your salary every month before you are paid. Confirm your employer applies the KES 2,400 personal relief and NSSF deduction.'},{t:'P9 Form — Collect Every January',d:'Your employer issues a P9 form each January showing your total earnings and PAYE deducted for the prior year. You need this to file your annual return.'},{t:'File Annual Returns by 30 June',d:'Log into itax.kra.go.ke → Returns → File Return → Individual Income Tax → Download IT1 Excel template → Fill using your P9 → Upload as ZIP → Pay balance via Paybill 222222.'},{t:'Tax Reliefs You Can Claim',d:'Insurance premium relief: 15% of premiums up to KES 5,000/month. Mortgage interest relief: up to KES 25,000/month. Pension contributions: deductible up to KES 20,000/month.'}]},
+  firsttime:{title:'🆕 First-Time Filer — Start Here',alert:'Every PIN holder must file annual returns by 30 June — even students and unemployed individuals. Nil returns are free and take 2 minutes.',steps:[{t:'Step 1: Register for a KRA PIN',d:'Go to itax.kra.go.ke → New PIN Registration. Choose "Individual". You will need your National ID and a valid email address. Your PIN arrives instantly by email.'},{t:'Step 2: Activate Your iTax Account',d:'After getting your PIN, log into iTax. Request a password via "Forgot Password" and set your password using the OTP sent to your email.'},{t:'Step 3: File a Nil Return (if no income)',d:'Login → Returns → File Return → Income Tax - Resident Individual → Fill basic details → Select "Nil Return" → Submit → Download acknowledgment receipt.'},{t:'Step 4: Pay KRA (if tax is owed)',d:'All KRA payments go via M-Pesa Paybill Number 222222. Account Number = your KRA PIN. Pay after generating a payment slip on iTax.'}]},
+  sme:{title:'🏪 Small Business (SME) — Your Tax Guide',alert:'KRA AI now cross-checks your declared income against eTIMS invoices and bank records in real time since January 2026. Keep accurate records.',steps:[{t:'TOT vs VAT: Which Applies?',d:'Turnover KES 0–999,999: Possibly exempt. TOT at 1.5% applies for KES 1M–25M annual. VAT at 16% mandatory if you cross KES 5M. Both can apply if KES 5M–25M.'},{t:'eTIMS is Mandatory (Since Jan 2026)',d:'All VAT-registered businesses must issue all invoices through KRA\'s eTIMS system. Non-compliance means your customers cannot claim your invoices as valid expenses.'},{t:'Monthly Filing (20th)',d:'File and pay TOT or VAT return by 20th of each month. Download Excel template from iTax → Fill gross sales → Upload ZIP → Pay via Paybill 222222.'},{t:'Staff PAYE (9th)',d:'If you have employees, register as an employer, compute PAYE monthly, and remit by the 9th. Issue P9 forms to all staff every January.'}]},
+  freelancer:{title:'💻 Freelancer / Consultant — Your Tax Guide',alert:'Foreign income from Upwork, PayPal, or overseas clients is taxable in Kenya if you are a tax resident. Declare it in your annual return.',steps:[{t:'WHT Credits Explained',d:'Clients who pay you for consultancy deduct 5% WHT before paying you. This is NOT a final tax. You declare it as a tax credit in your annual return and get overpaid WHT refunded.'},{t:'Collect WHT Certificates',d:'After every payment, request a withholding tax certificate from your client. You need all certificates to claim WHT credits in your annual return.'},{t:'TOT May Apply',d:'If your annual gross income from all sources exceeds KES 1,000,000, register for TOT at 1.5% of gross receipts. File monthly by 20th on iTax.'},{t:'File Annual Returns',d:'Declare all income in your annual individual income tax return. Attach all WHT credits. Pay any balance due via Paybill 222222.'}]},
+  landlord:{title:'🏠 Landlord — Your Rental Tax Guide',alert:'Even in months with zero rent collected, you should file a nil MRI return. Late filing attracts a 5% penalty plus 1% per month.',steps:[{t:'10% Flat Rate on Gross Rent',d:'Rental Income Tax (MRI) is charged at exactly 10% of your total gross monthly rent collected. No deductions for any expenses are allowed under this regime.'},{t:'Monthly Filing by 20th',d:'Log into iTax → Returns → Monthly Rental Income Return → Enter gross rent for each property → Submit → Pay 10% via M-Pesa Paybill 222222.'},{t:'Multiple Properties',d:'List each property separately with its gross rent. All rents are combined and 10% applied to the total monthly sum.'},{t:'eTIMS Invoices',d:'If your tenants are businesses, you must issue rent invoices via the eTIMS system so they can claim your rent as a valid business expense.'}]},
+  gigworker:{title:'🚗 Gig Worker — Your Tax Guide',alert:'KRA and major banks in Kenya share data. Income deposited that isn\'t declared is increasingly being caught by KRA\'s AI reconciliation.',steps:[{t:'Declare All Income Sources',d:'Combine income from Uber, Bolt, Upwork, Fiverr, delivery apps, and any other sources. All must be declared in your annual individual income tax return.'},{t:'TOT for Higher Earners',d:'If your total annual gross income from all gig sources exceeds KES 1,000,000, register for Turnover Tax at 1.5% of gross receipts. File monthly by 20th.'},{t:'Job + Side Hustle',d:'If you also have a formal job with PAYE deducted, file an annual return declaring both your employment income (from P9) and your gig income together.'},{t:'Keep Records Year-Round',d:'Save monthly earnings statements, M-Pesa records, and bank statements. KRA cross-checks your declared income against mobile money data.'}]},
+};
+
+function openModal(k){const d=taxInfo[k];if(!d)return;document.getElementById('modal-body').innerHTML=`<div class="modal-head"><div class="modal-title">${d.title}</div><button class="mclose" onclick="closeModal()">✕</button></div>${d.alert?`<div class="malert">⚠️ <strong>Important:</strong> ${d.alert}</div>`:''}${d.steps.map((s,i)=>`<div class="mstep"><div class="mstep-n">${i+1}</div><div><div class="mstep-t">${s.t}</div><div class="mstep-d">${s.d}</div></div></div>`).join('')}`;document.getElementById('modal').classList.add('open');}
+function openProfile(k){const d=profileInfo[k];if(!d)return;document.getElementById('modal-body').innerHTML=`<div class="modal-head"><div class="modal-title">${d.title}</div><button class="mclose" onclick="closeModal()">✕</button></div>${d.alert?`<div class="malert">⚠️ ${d.alert}</div>`:''}${d.steps.map((s,i)=>`<div class="mstep"><div class="mstep-n">${i+1}</div><div><div class="mstep-t">${s.t}</div><div class="mstep-d">${s.d}</div></div></div>`).join('')}`;document.getElementById('modal').classList.add('open');}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+function scroll2(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'});}
+</script>
+</body>
+</html>
